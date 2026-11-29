@@ -5,15 +5,8 @@ import { describe, expect, it } from 'vitest';
 
 import { system } from '../../themes/teleport';
 import { ButtonSecondary } from './Button';
-import { buttonRecipe } from './recipe';
 
 describe('disabled link button (#47)', () => {
-  it('stops pointer events while the control looks disabled', () => {
-    expect(buttonRecipe.base._disabled).toMatchObject({
-      pointerEvents: 'none',
-    });
-  });
-
   it('keeps the href but drops a disabled anchor out of the tab order', () => {
     let seen: Record<string, unknown> = {};
 

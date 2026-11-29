@@ -3,6 +3,7 @@ import {
   type ButtonProps as ChakraButtonProps,
 } from '@chakra-ui/react';
 import {
+  cloneElement,
   isValidElement,
   type ComponentProps,
   type MouseEvent,
@@ -25,20 +26,26 @@ export function Button(props: ButtonProps) {
     return <ChakraButton {...props} />;
   }
 
-  // `disabled` is not a real attribute on <a>. The recipe hides pointer
-  // events; this also drops the link from the tab order and cancels navigation
-  // if a click still arrives (keyboard or a scripted click).
-  const { onClick, ...rest } = props;
+  // Chakra merges the child's handler with the button's handler for asChild.
+  const child = props.children;
+  const children =
+    props.asChild && isValidElement<Pick<ButtonProps, 'onClick'>>(child)
+      ? cloneElement(child, { onClick: undefined })
+      : child;
+
+  // Anchors need explicit pointer, keyboard, and scripted click handling.
   return (
     <ChakraButton
-      {...rest}
+      {...props}
       aria-disabled
+      pointerEvents="none"
       tabIndex={-1}
       onClick={(event: MouseEvent<HTMLButtonElement>) => {
         event.preventDefault();
-        onClick?.(event);
       }}
-    />
+    >
+      {children}
+    </ChakraButton>
   );
 }
 
