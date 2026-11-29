@@ -12,7 +12,7 @@ import {
   type RefAttributes,
 } from 'react';
 
-export type ButtonProps = ChakraButtonProps;
+export type ButtonProps = ChakraButtonProps & RefAttributes<HTMLButtonElement>;
 
 function isAnchorButton(props: ButtonProps) {
   if (props.as === 'a') return true;
@@ -49,40 +49,32 @@ export function Button(props: ButtonProps) {
   );
 }
 
-export function ButtonSecondary(
-  props: Omit<ButtonProps, 'fill' | 'intent'> & RefAttributes<HTMLButtonElement>
-) {
+export function ButtonSecondary(props: Omit<ButtonProps, 'fill' | 'intent'>) {
   return <Button fill="filled" intent="neutral" {...props} />;
 }
 
-export function ButtonBorder(
-  props: Omit<ButtonProps, 'fill' | 'intent'> & RefAttributes<HTMLButtonElement>
-) {
+export function ButtonBorder(props: Omit<ButtonProps, 'fill' | 'intent'>) {
   return <Button fill="border" intent="neutral" {...props} />;
 }
 
-export function ButtonWarning(
-  props: Omit<ButtonProps, 'fill' | 'intent'> & RefAttributes<HTMLButtonElement>
-) {
+export function ButtonWarning(props: Omit<ButtonProps, 'fill' | 'intent'>) {
   return <Button fill="filled" intent="danger" {...props} />;
 }
 
 export function ButtonWarningBorder(
-  props: Omit<ButtonProps, 'fill' | 'intent'> & RefAttributes<HTMLButtonElement>
+  props: Omit<ButtonProps, 'fill' | 'intent'>
 ) {
   return <Button fill="border" intent="danger" {...props} />;
 }
 
-export function ButtonText(
-  props: Omit<ButtonProps, 'fill' | 'intent'> & RefAttributes<HTMLButtonElement>
-) {
+export function ButtonText(props: Omit<ButtonProps, 'fill' | 'intent'>) {
   return <Button fill="minimal" intent="neutral" {...props} />;
 }
 
 export function ButtonLink({
   ref,
   ...props
-}: Omit<ButtonProps, 'fill' | 'intent'> & ComponentProps<'a'>) {
+}: Omit<ButtonProps, 'fill' | 'intent' | 'ref'> & ComponentProps<'a'>) {
   return (
     <Button
       as="a"
