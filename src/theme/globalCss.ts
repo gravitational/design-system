@@ -1,5 +1,11 @@
 import { defineGlobalStyles } from '@chakra-ui/react';
 
+/**
+ * Class that ThemeProvider adds to the root element for a moment while
+ * switching color modes, so colors change instantly instead of animating.
+ */
+export const DISABLE_TRANSITIONS_CLASS = 'teleport-disable-transitions';
+
 export const globalCss = defineGlobalStyles({
   '*': {
     fontFeatureSettings: '"cv11"',
@@ -38,4 +44,8 @@ export const globalCss = defineGlobalStyles({
   '*::placeholder, *[data-placeholder]': {
     color: 'text.slightlyMuted/80',
   },
+  [`.${DISABLE_TRANSITIONS_CLASS}, .${DISABLE_TRANSITIONS_CLASS} *, .${DISABLE_TRANSITIONS_CLASS} *::before, .${DISABLE_TRANSITIONS_CLASS} *::after`]:
+    {
+      transition: 'none !important',
+    },
 });
