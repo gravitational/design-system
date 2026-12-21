@@ -1,5 +1,15 @@
 # @gravitational/design-system
 
+## 0.7.0
+
+### Minor Changes
+
+- update zod to 4.6.7 ([#168](https://github.com/gravitational/design-system/pull/168))
+
+### Patch Changes
+
+- Disable transitions during theme changes with a class instead of an injected `<style>` element, so ThemeProvider works under a Content Security Policy without `'unsafe-inline'` styles. ([#172](https://github.com/gravitational/design-system/pull/172))
+
 ## 0.6.0
 
 ### Minor Changes
