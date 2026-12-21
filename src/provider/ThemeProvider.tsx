@@ -2,6 +2,7 @@ import { ChakraProvider, type SystemContext } from '@chakra-ui/react';
 import { type PropsWithChildren, useLayoutEffect } from 'react';
 
 import { type ColorMode } from '../theme';
+import { DISABLE_TRANSITIONS_CLASS } from '../theme/globalCss';
 
 interface ThemeProviderProps extends PropsWithChildren {
   /** The Chakra design system. */
@@ -22,9 +23,11 @@ export function ThemeProvider({
     // a color-related transition (buttons, inputs, etc.) visibly animate to
     // their new colors instead of flipping instantly.
     // This matches disableTransitionOnChange behavior in next-themes.
-    const style = document.createElement('style');
-    style.textContent = '*,*::before,*::after{transition:none!important}';
-    document.head.appendChild(style);
+    //
+    // The CSS rule for this class lives in globalCss rather than in an
+    // injected <style> element, so that it works under a Content Security
+    // Policy that does not allow 'unsafe-inline' styles.
+    root.classList.add(DISABLE_TRANSITIONS_CLASS);
 
     root.classList.remove('light', 'dark');
     if (forcedTheme) {
@@ -38,12 +41,12 @@ export function ThemeProvider({
     void window.getComputedStyle(document.body).opacity;
 
     const id = setTimeout(() => {
-      style.remove();
+      root.classList.remove(DISABLE_TRANSITIONS_CLASS);
     }, 1);
 
     return () => {
       clearTimeout(id);
-      style.remove();
+      root.classList.remove(DISABLE_TRANSITIONS_CLASS);
       root.classList.remove('light', 'dark');
       root.style.colorScheme = '';
     };
