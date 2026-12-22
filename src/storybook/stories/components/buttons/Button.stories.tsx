@@ -49,6 +49,60 @@ export const ButtonStory: Story = {
   },
 };
 
+const onDisabledLinkClick = fn();
+const onDisabledChildClick = fn();
+const onCardClick = fn();
+
+export const DisabledLinks: Story = {
+  render: () => (
+    <>
+      <Button as="a" disabled onClick={onDisabledLinkClick}>
+        Disabled link
+      </Button>
+      <Button asChild disabled onClick={onDisabledLinkClick}>
+        <a href="#disabled" onClick={onDisabledChildClick}>
+          Disabled child link
+        </a>
+      </Button>
+    </>
+  ),
+  play: async ({ canvas }) => {
+    onDisabledLinkClick.mockClear();
+    onDisabledChildClick.mockClear();
+    const directLink = canvas.getByText('Disabled link');
+    const childLink = canvas.getByRole('link', { name: 'Disabled child link' });
+
+    await expect(getComputedStyle(childLink).pointerEvents).toBe('none');
+    directLink.click();
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    await expect(childLink.dispatchEvent(click)).toBe(false);
+    await expect(onDisabledLinkClick).not.toHaveBeenCalled();
+    await expect(onDisabledChildClick).not.toHaveBeenCalled();
+  },
+};
+
+export const DisabledButtonInClickableCard: Story = {
+  render: () => (
+    <Box data-testid="clickable-card" onClick={onCardClick}>
+      <Button disabled>Disabled button</Button>
+    </Box>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    onCardClick.mockClear();
+    const card = canvas.getByTestId('clickable-card');
+    const button = canvas.getByRole('button', { name: 'Disabled button' });
+    const { left, top, width, height } = button.getBoundingClientRect();
+    const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+
+    await expect(button.contains(hit)).toBe(true);
+    await userEvent.click(button);
+    await expect(onCardClick).not.toHaveBeenCalled();
+
+    await userEvent.click(card);
+    await expect(onCardClick).toHaveBeenCalledTimes(1);
+  },
+};
+
 export function DisabledButtons() {
   return (
     <Grid gridTemplateColumns="repeat(6, auto)" gap={2} w="fit-content">
